@@ -8,37 +8,60 @@
       story:['A ribbed black headboard frames soft ivory bedding.', 'Graphic armchairs pick up the contrast beneath a crystal chandelier.'],
       materials:[['#212122','Ebony','Fluted panelling'],['#605b57','Smoke','Slate flooring'],['#a38a65','Antique gold','Brushed brass'],['#c9bba8','Stone','Woven rug'],['#f1ede3','Ivory','Bouclé upholstery']],
       details:[['Fluted headboard',75,56,37],['Window sofa',44,60,32],['Geometric armchair',56,87,32]],
-      alt:'Monochrome bedroom with a black panelled wall, ivory sofa and a pair of patterned club chairs.'
+      alt:'Monochrome bedroom with a black panelled wall, ivory sofa and a pair of patterned club chairs.',
+      extraViews:[
+        ['b','Bed wall','View B','assets/renders/view_b_theme1_black_ivory','Front view facing the fluted black bed, ornate crystal chandelier, marble nightstands and patterned armchairs.'],
+        ['c','Entrance wall','View C','assets/renders/view_c_theme1_black_ivory','Reverse view from the window toward the entrance door, TV console, striped feature wall and lounge chairs.'],
+        ['lounge','Window lounge','Lounge','assets/renders/view_lounge_theme1_black_ivory','Corner window lounge with curved ivory sofa, black marble coffee table, horse artwork and floor-to-ceiling drapes.']
+      ]
     },
     {
       title:'Burgundy Royal', slug:'burgundy-royal', file:'burgundy_royal', accent:'#713131',
       story:['Burgundy velvet and veined marble wrap around the bed.', 'A blush sofa and pale linen lighten the deep red of the ceiling.'],
       materials:[['#50191f','Burgundy','Velvet upholstery'],['#804048','Claret','Lacquered joinery'],['#bb7e79','Rose','Brushed fabric'],['#c29c6b','Honey','Oak parquet'],['#eddfc9','Cream','Bed linen']],
       details:[['Velvet bed',67,64,40],['Ribbed bench',49,74,31],['Lounge chair & table',87,85,31]],
-      alt:'Deep burgundy bedroom with marble panelling, cream bedding, rose lounge chairs and warm timber flooring.'
+      alt:'Deep burgundy bedroom with marble panelling, cream bedding, rose lounge chairs and warm timber flooring.',
+      extraViews:[
+        ['b','Bed wall','View B','assets/renders/view_b_theme2_burgundy_royal','Front view facing the burgundy grid headboard wall, veined marble upper panel, red glass chandelier and ribbed bench.'],
+        ['c','Entrance wall','View C','assets/renders/view_c_theme2_burgundy_royal','Reverse view from the window toward the dark entrance door, fan-sconce TV wall, glossy red console and armchairs.'],
+        ['lounge','Window lounge','Lounge','assets/renders/view_lounge_theme2_burgundy_royal','Twilight window lounge with curved blush sofa, plum marble coffee table, pleated lamp and sheer drapes.']
+      ]
     },
     {
       title:'Warm Beige Contemporary', slug:'warm-beige', file:'warm_beige', accent:'#aa8861',
       story:['Pale oak and soft plaster carry daylight across the room.', 'Olive cushions and a woven bench add depth to the neutral palette.'],
       materials:[['#505039','Olive','Woven cushions'],['#916d4c','Caramel','Oak veneer'],['#bfa286','Sand','Linen upholstery'],['#d9c6ae','Oat','Textured plaster'],['#f3ead9','Chalk','Travertine']],
       details:[['Upholstered bed',67,60,39],['Oak bedside table',82,68,28],['Window seat',42,60,31]],
-      alt:'Daylit neutral bedroom with a cream fabric bed, ribbed oak tables, soft stone finishes and patterned chairs.'
+      alt:'Daylit neutral bedroom with a cream fabric bed, ribbed oak tables, soft stone finishes and patterned chairs.',
+      extraViews:[
+        ['b','Bed wall','View B','assets/renders/view_b_theme3_warm_beige','Front view facing the cream bouclé bed, warm ribbed oak panels, ring pendant chandelier and bright balcony glazing.']
+      ]
     },
     {
       title:'Warm Wood & Bronze', slug:'wood-bronze', file:'warm_wood_bronze', accent:'#664530',
       story:['Carved walnut brings a fine, leafy pattern to the wall behind the bed.', 'Bronze lighting warms the marble tables and layered bedding.'],
       materials:[['#3e2a22','Espresso','Dark marble'],['#714831','Walnut','Carved timber'],['#aa794c','Bronze','Satin metal'],['#b69c87','Taupe','Suede upholstery'],['#e7d7c0','Almond','Knitted throw']],
       details:[['Carved bed wall',72,49,36],['Timber nightstand',83,64,29],['Curved lounge chair',63,85,33]],
-      alt:'Walnut bedroom with a carved relief wall, bronze pendant, upholstered bed and a pair of sculptural chairs.'
+      alt:'Walnut bedroom with a carved relief wall, bronze pendant, upholstered bed and a pair of sculptural chairs.',
+      extraViews:[
+        ['b','Bed wall','View B','assets/renders/view_b_theme4_warm_wood_bronze','Front view facing the carved botanical walnut wall, wavy bronze chandelier, faux-fur bench and contour rug.']
+      ]
     },
     {
       title:'Classic Colourful', slug:'classic-colourful', file:'classic_colourful', accent:'#a5762b',
       story:['A tufted ochre headboard sits against ivory wall mouldings.', 'Teal glass and a painted ceiling draw the eye upwards.'],
       materials:[['#21575a','Teal','Cut glass'],['#654331','Chestnut','Timber flooring'],['#b18032','Ochre','Tufted velvet'],['#cdb187','Champagne','Antique brass'],['#eee5d5','Pearl','Painted mouldings']],
       details:[['Tufted headboard',72,58,37],['Striped sofa',44,58,32],['Velvet bench',51,71,30]],
-      alt:'Classic ivory room with ochre velvet furniture, a teal chandelier, framed artwork and a painted ceiling.'
+      alt:'Classic ivory room with ochre velvet furniture, a teal chandelier, framed artwork and a painted ceiling.',
+      extraViews:[
+        ['b','Bed wall','View B','assets/renders/view_b_theme5_classic_colourful','Front view facing the tufted ochre wing bed, colourful abstract artwork, teal beaded chandelier and painted fresco ceiling.']
+      ]
     }
-  ].map((c,i)=>({...c,i,n:'0'+(i+1), url:'assets/renders/view_a_theme'+(i+1)+'_'+c.file}));
+  ].map((c,i)=>{
+    const baseUrl='assets/renders/view_a_theme'+(i+1)+'_'+c.file;
+    const viewsList=[{key:'a',label:'Entrance',tag:'View A',url:baseUrl,alt:c.alt},...(c.extraViews||[]).map(([key,label,tag,url,alt])=>({key,label,tag,url,alt}))];
+    return {...c,i,n:'0'+(i+1),url:baseUrl,viewsList};
+  });
   const paths = {
     concepts:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
     compare:'<path d="M12 2v20M9 5H3v14h6m6-14h6v14h-6"/>',
@@ -57,7 +80,8 @@
   const icon=(key)=>`<svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[key]}</svg>`;
   const menu=[['home','concepts','Design Concepts'],['compare','compare','Compare'],['plan','plan','Floor Plan'],['walkthrough','walk','Layout Walkthrough']];
   $('#main-nav').innerHTML=menu.map(([route,ic,label])=>`<a href="#${route}">${icon(ic)}${label}</a>`).join('');
-  let selected=3, pair=[0,3], split=false, splitPercent=50, trip=null, walkLoader, walkGeneration=0, previousRoute='';
+  let selected=3, pair=[0,3], split=false, splitPercent=50, compareView='a', heroShots=[0,0,0,0,0], trip=null, walkLoader, walkGeneration=0, previousRoute='';
+  const shotOf=(c,key)=>c.viewsList.find(v=>v.key===key)||c.viewsList[0];
   const link=c=>'#theme/'+c.slug;
   const swatches=c=>`<span class="swatches" aria-label="${c.materials.map(m=>m[1]).join(', ')}">${c.materials.map(([hex,name])=>`<i title="${name}" style="--colour:${hex}"></i>`).join('')}</span>`;
   const palette=c=>`<ul class="palette">${c.materials.map(([hex,name,finish])=>`<li><i style="--colour:${hex}"></i><span>${name}<small>${finish}</small></span></li>`).join('')}</ul>`;
@@ -65,7 +89,7 @@
   const enlarge=(i,what,label='Enlarge render')=>`<button class="enlarge" data-zoom="${i}" aria-label="${label}">${what}<span class="enlarge-ic">${icon('expand')}</span></button>`;
   const dims=`<div class="dimensions">${icon('dim')}<span>14′ 11″ × 26′ 5″</span><b></b>10′ ceiling</div>`;
   const card=(c)=>`<a href="${link(c)}" class="card" id="card-${c.i}" aria-label="Explore ${c.title}">
-    <div class="cover" style="--base:${c.accent}"><img src="${c.url}.webp" srcset="${c.url}.webp 768w, ${c.url}-large.webp 1248w" sizes="(max-width: 680px) 91vw, (max-width: 960px) 45vw, ${c.i<3?'min(29vw,540px)':'min(44vw,820px)'}" width="768" height="512" alt="${c.alt}" decoding="async" ${c.i<2?'fetchpriority="high"':'loading="lazy"'}><span class="view">${icon('open')}</span></div>
+    <div class="cover" style="--base:${c.accent}"><img src="${c.url}.webp" srcset="${c.url}.webp 768w, ${c.url}-large.webp 1248w" sizes="(max-width: 680px) 91vw, (max-width: 960px) 45vw, ${c.i<3?'min(29vw,540px)':'min(44vw,820px)'}" width="768" height="512" alt="${c.alt}" decoding="async" ${c.i<2?'fetchpriority="high"':'loading="lazy"'}><span class="view-count">${c.viewsList.length} views</span><span class="view">${icon('open')}</span></div>
     <div class="card-line"><span class="numero">${c.n}</span><h2>${c.title}</h2>${swatches(c)}</div>
   </a>`;
   function gallery(){
@@ -75,13 +99,21 @@
   const tabs=(c)=>`<div class="pager"><a href="${link(concepts[(c.i+4)%5])}" aria-label="Previous theme">${icon('prev')}<span>Previous</span></a><span>${c.n} <i>/</i> 05</span><a href="${link(concepts[(c.i+1)%5])}" aria-label="Next theme"><span>Next</span>${icon('next')}</a></div>`;
   function theme(c){
     selected=c.i;
+    const activeIdx=heroShots[c.i]<c.viewsList.length?heroShots[c.i]:0;
+    const activeShot=c.viewsList[activeIdx];
+    const hasMultiple=c.viewsList.length>1;
+    const viewTabs=hasMultiple?`<div class="view-tabs" role="tablist" aria-label="Camera views">${c.viewsList.map((v,k)=>`<button type="button" role="tab" data-hero-shot="${k}" aria-selected="${k===activeIdx}" aria-pressed="${k===activeIdx}"><span class="vt-tag">${v.tag}</span><span>${v.label}</span></button>`).join('')}</div>`:'';
+    const extraGrid=hasMultiple?`<section class="angles"><h2>All camera angles</h2>
+      <div class="angles-grid cols-${c.viewsList.length}">${c.viewsList.map((v,k)=>`<figure>${enlarge(c.i+':shot:'+k,`<div class="angle-thumb"><img src="${v.url}.webp" width="768" height="512" alt="${v.alt}" loading="lazy"></div>`,'Enlarge '+c.title+' '+v.tag)}<figcaption><span class="numero">${v.tag}</span> ${v.label}</figcaption></figure>`).join('')}</div></section>`:'';
     return `<div class="theme-top"><a href="#home" class="back">${icon('prev')} All concepts</a>${tabs(c)}</div>
       <div class="theme-title"><h1>${c.title}</h1><a class="subtle" href="#compare">${icon('compare')} Compare</a></div>
-      <div class="hero">${enlarge(c.i,`<img src="${c.url}.jpg" alt="${c.alt}" width="1248" height="832" fetchpriority="high">`)}</div>
+      <div class="hero">${enlarge(c.i+':shot:'+activeIdx,`<img src="${activeShot.url}.jpg" alt="${activeShot.alt}" width="1248" height="832" fetchpriority="high">`,'Enlarge '+activeShot.tag)}</div>
+      ${viewTabs}
       <div class="story"><p>${c.story[0]}<br> ${c.story[1]}</p></div>
       <section class="finish"><h2>Colour &amp; material palette</h2>${palette(c)}</section>
       <section class="closeups"><h2>Furniture details</h2>
         <div class="trio">${c.details.map(([name,x,y,w],j)=>`<figure>${enlarge(c.i+'-'+j,detail(c,j),name+' close-up')}<figcaption>${name}</figcaption></figure>`).join('')}</div></section>
+      ${extraGrid}
       <div class="theme-bottom"><a href="#walkthrough" class="subtle">${icon('walk')} Layout Walkthrough</a>${tabs(c)}</div>`;
   }
   function detail(c,j){
@@ -91,15 +123,22 @@
   }
   function compare(){
     const [a,b]=pair.map(i=>concepts[i]);
+    const sa=shotOf(a,compareView), sb=shotOf(b,compareView);
     const pairRows=pair.map((i,j)=>`<div class="choice">${choice('side'+j,i,j?'Right theme':'Left theme')}</div>`);
     return `<div class="page-head"><h1>Compare <em>themes</em></h1>
-      <div class="compare-mode"><button type="button" data-mode="pair" aria-pressed="${!split}">${icon('compare')}Side by side</button><button type="button" data-mode="slide" aria-pressed="${split}">${icon('split')}Slider</button></div></div>
+      <div class="compare-mode">
+        <button type="button" data-cview="a" aria-pressed="${compareView==='a'}">View A · Entrance</button>
+        <button type="button" data-cview="b" aria-pressed="${compareView==='b'}">View B · Bed wall</button>
+        <span class="mode-sep" aria-hidden="true"></span>
+        <button type="button" data-mode="pair" aria-pressed="${!split}">${icon('compare')}Side by side</button>
+        <button type="button" data-mode="slide" aria-pressed="${split}">${icon('split')}Slider</button>
+      </div></div>
       <div class="compare-fields">${pairRows[0]}<button id="swap" aria-label="Swap themes" title="Swap themes">${icon('swap')}</button>${pairRows[1]}</div>
       ${split?`<div class="split" style="--cut:${splitPercent}%">
-        <img src="${b.url}.jpg" alt="${b.alt}"><img class="mask" src="${a.url}.jpg" alt="${a.alt}">
+        <img src="${sb.url}.jpg" alt="${sb.alt}"><img class="mask" src="${sa.url}.jpg" alt="${sa.alt}">
         <span class="handle">${icon('split')}</span>
         <input id="split-position" type="range" min="0" max="100" value="${splitPercent}" aria-label="Reveal left theme">
-      </div>`:`<section class="two-up" aria-label="Renders">${[a,b].map(c=>enlarge(c.i,`<img src="${c.url}.jpg" width="1248" height="832" alt="${c.alt}">`,'Enlarge '+c.title)).join('')}</section>`}
+      </div>`:`<section class="two-up" aria-label="Renders">${[[a,sa],[b,sb]].map(([c,s])=>enlarge(c.i+':shot:'+c.viewsList.indexOf(s),`<img src="${s.url}.jpg" width="1248" height="832" alt="${s.alt}">`,'Enlarge '+c.title+' '+s.tag)).join('')}</section>`}
       <section class="two-up compare-finish" aria-label="Finishes">${[a,b].map(c=>`<div><a class="go-theme" href="${link(c)}">${c.title} ${icon('open')}</a>${palette(c)}</div>`).join('')}</section>`;
   }
   function plan(){
@@ -122,7 +161,14 @@
   const originalView=document.createElement('button');
   originalView.className='show-render';
   originalView.innerHTML='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.75"/><path d="M3 17l5-4 3.5 3 4.5-5 5.5 5.5"/></svg>View render';
-  originalView.onclick=()=>openImage(String(selected));
+  const walkViewMap=['a','b','c','b','lounge'];
+  originalView.onclick=()=>{
+    const c=concepts[selected];
+    const desired=walkViewMap[currentView]||'a';
+    const match=shotOf(c,desired);
+    const idx=Math.max(0,c.viewsList.indexOf(match));
+    openImage(selected+':shot:'+idx);
+  };
   $('.bar').append(originalView);
   const preview=i=>`<img class="room-preview" src="${concepts[i].url}-large.webp" alt="${concepts[i].alt}">`;
   function expandRoom(on){
@@ -255,10 +301,24 @@
   };
   for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,syncFull);
   function openImage(key){
-    const [i,j]=key.split('-').map(Number), c=concepts[i];
     dialog.className=key==='plan'?'paper':'';
-    const label=key==='plan'?'Bed Room 02 · Floor Plan':c.title+(j!=null?' · '+c.details[j][0]:'');
-    const src=key==='plan'?'assets/plan.svg':c.url+'.jpg';
+    if(key==='plan'){
+      $('.zoom-stage').innerHTML='<img src="assets/plan.svg" alt="Bed Room 02 · Floor Plan">';
+      $('.zoom-caption').textContent='Bed Room 02 · Floor Plan';
+      dialog.showModal();
+      return;
+    }
+    if(key.includes(':shot:')){
+      const [ci,si]=key.split(':shot:').map(Number), c=concepts[ci], s=c.viewsList[si]||c.viewsList[0];
+      const label=c.title+' · '+s.tag+' — '+s.label;
+      $('.zoom-stage').innerHTML=`<img src="${s.url}.jpg" alt="${s.alt}">`;
+      $('.zoom-caption').textContent=label;
+      dialog.showModal();
+      return;
+    }
+    const [i,j]=key.split('-').map(Number), c=concepts[i];
+    const label=c.title+(j!=null?' · '+c.details[j][0]:'');
+    const src=c.url+'.jpg';
     $('.zoom-stage').innerHTML=j!=null?detail(c,j):`<img src="${src}" alt="${label}">`;
     $('.zoom-caption').textContent=label;
     dialog.showModal();
@@ -301,6 +361,24 @@
     const d=el.dataset;
     if(el.closest('.walk-controls')&&!trip)return;
     if('zoom'in d)openImage(d.zoom);
+    else if('heroShot'in d){
+      const k=+d.heroShot, c=concepts[selected], s=c.viewsList[k];
+      if(!s)return;
+      heroShots[selected]=k;
+      const heroBtn=$('.hero .enlarge',content);
+      if(heroBtn){
+        heroBtn.dataset.zoom=selected+':shot:'+k;
+        heroBtn.setAttribute('aria-label','Enlarge '+s.tag);
+        const im=$('img',heroBtn);
+        if(im){im.src=s.url+'.jpg';im.alt=s.alt;}
+      }
+      content.querySelectorAll('[data-hero-shot]').forEach(b=>{
+        const on=+b.dataset.heroShot===k;
+        b.setAttribute('aria-selected',on);
+        b.setAttribute('aria-pressed',on);
+      });
+    }
+    else if('cview'in d){compareView=d.cview;refreshCompare('[data-cview="'+d.cview+'"]')}
     else if('mode'in d){split=d.mode==='slide';refreshCompare('[data-mode="'+d.mode+'"]')}
     else if(el.id==='swap'){pair.reverse();refreshCompare('#swap')}
     else if('expandRoom'in d)expandRoom(!immersive);

@@ -436,6 +436,39 @@ button[aria-pressed=true]{color:var(--gold)}
   .points .icon{display:none}
   .points button{min-width:0;flex:1;letter-spacing:0}
 }
+/* Multi-view render tabs, angle gallery & subtle gallery count */
+.view-count{position:absolute;left:14px;bottom:14px;padding:4px 10px;border-radius:999px;font:500 11px/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;color:#fff;background:rgba(26,23,18,.6);backdrop-filter:blur(8px)}
+.view-tabs{display:flex;align-items:center;gap:clamp(18px,2.4vw,36px);border-bottom:1px solid var(--fine);padding-top:10px;overflow-x:auto;scrollbar-width:none}
+.view-tabs::-webkit-scrollbar{display:none}
+.view-tabs button{min-height:46px;gap:8px;white-space:nowrap;font-size:14px;color:var(--muted);position:relative;transition:color .22s ease}
+.view-tabs button:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
+.view-tabs button[aria-pressed=true]{color:var(--ink)}
+.view-tabs button[aria-pressed=true]:after{transform:scaleX(1)}
+.view-tabs .vt-tag{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.angles{border-top:1px solid var(--fine);padding:36px 0 43px}
+.angles h2{font-size:clamp(29px,2.6vw,49px);line-height:1.15;letter-spacing:-.03em;margin-bottom:28px}
+.angles-grid{display:grid;gap:var(--gap);grid-template-columns:repeat(2,minmax(0,1fr))}
+.angles-grid.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.angles-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.angle-thumb{aspect-ratio:1.5;overflow:hidden;background:#e3dccc}
+.angle-thumb img{width:100%;height:100%;object-fit:cover}
+.angles figcaption{font-size:19px;display:flex;align-items:baseline;gap:8px;padding-top:12px}
+.mode-sep{width:1px;height:18px;background:var(--fine);margin:0 2px;flex-shrink:0}
+@media(max-width:960px){
+  .angles-grid.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .angles{padding:25px 0}
+  .angles h2{margin-bottom:21px;font-size:27px}
+  .angles-grid,.angles-grid.cols-3,.angles-grid.cols-4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .angles figcaption{font-size:16px;padding-top:9px}
+  .compare-mode{flex-wrap:wrap;gap:6px 16px}
+  .mode-sep{display:none}
+}
+@media(max-width:520px){
+  .angles-grid,.angles-grid.cols-3,.angles-grid.cols-4{grid-template-columns:1fr}
+}
+
 @media(max-height:570px) and (orientation:landscape) and (max-width:550px){
   .points .icon{display:block}
 }
